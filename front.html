@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <style>
+        /* ===== ALL CSS STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            background: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .nav a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Home Section */
+        .home {
+            background: #f4f4f4;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .home h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .home p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .home button {
+            padding: 10px 30px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .home button:hover {
+            background: #ff6b6b;
+        }
+
+        /* Skills Section */
+        .skills, .projects, .resume {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .skills h2, .projects h2, .resume h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .skill-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background: #f4f4f4;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        .skill-fill {
+            height: 10px;
+            background: #ff6b6b;
+            border-radius: 5px;
+            width: 0%;
+        }
+
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Resume Section */
+        .btn {
+            display: inline-block;
+            padding: 10px 30px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #ff6b6b;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav a {
+                display: block;
+                margin: 10px 0;
+            }
+            
+            .home h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav">
+        <h2 id="logo">Manish Portfolio</h2>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#resume">Resume</a>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <h1 id="name">Hi, I'm Manish Pandey</h1>
+        <p id="title">Web Developer</p>
+        <p>I create simple and beautiful websites</p>
+        <button onclick="showMessage()">Contact Me</button>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2>My Skills</h2>
+        <div class="skill-box" id="skills-container">
+            <div class="skill-item">
+                HTML (90%)
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 90%"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                CSS (85%)
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 85%"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                JavaScript (80%)
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 80%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <h2>My Projects</h2>
+        <div class="project-grid" id="projects-container">
+            <div class="project-card" onclick="showProject('Weather App')">
+                <h3>Weather App</h3>
+                <p>Check weather anywhere</p>
+                <small>Click for details</small>
+            </div>
+            <div class="project-card" onclick="showProject('Todo List')">
+                <h3>Todo List</h3>
+                <p>Manage your tasks</p>
+                <small>Click for details</small>
+            </div>
+            <div class="project-card" onclick="showProject('Calculator')">
+                <h3>Calculator</h3>
+                <p>Simple math tool</p>
+                <small>Click for details</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume">
+        <h2>Resume</h2>
+        <p>Download my resume to learn more about me</p>
+        <button class="btn" onclick="downloadResume()">Download Resume</button>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 Manish Pandey | Email: manish27@gmail.com</p>
+    </div>
+
+    <!-- ===== ALL JAVASCRIPT ===== -->
+    <script>
+        // Show message when contact button clicked
+        function showMessage() {
+            alert("Thanks for visiting! I'll respond soon.");
+        }
+
+        // Show project details when clicked
+        function showProject(projectName) {
+            alert("You clicked: " + projectName + "\nMore details coming soon!");
+        }
+
+        // Download resume
+        function downloadResume() {
+            alert("Resume download started!");
+            // In real website, this would download actual file
+        }
+
+        // Smooth scrolling when clicking nav links
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if(targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update year in footer automatically
+        document.querySelector('.footer p').innerHTML = 
+            `© ${new Date().getFullYear()} Manish Pandey | Email: Manish27@email.com`;
+
+        // Simple animation on scroll
+        window.addEventListener('scroll', function() {
+            let skills = document.getElementById('skills');
+            let position = skills.getBoundingClientRect().top;
+            let screenHeight = window.innerHeight;
+            
+            if(position < screenHeight - 100) {
+                document.querySelectorAll('.skill-fill').forEach(bar => {
+                    bar.style.transition = 'width 1s';
+                });
+            }
+        });
+
+        // Change logo color on hover
+        document.getElementById('logo').addEventListener('mouseenter', function() {
+            this.style.color = '#ff6b6b';
+        });
+
+        document.getElementById('logo').addEventListener('mouseleave', function() {
+            this.style.color = 'white';
+        });
+
+        // Dynamic greeting based on time
+        let hour = new Date().getHours();
+        let greeting;
+        
+        if(hour < 12) greeting = 'Good Morning!';
+        else if(hour < 18) greeting = 'Good Afternoon!';
+        else greeting = 'Good Evening!';
+        
+        document.getElementById('name').innerHTML = `Hi, I'm Manish Pandey<br><small style="font-size: 16px;">${greeting}</small>`;
+
+        // Typewriter effect for title
+        let titles = ['Web Developer', 'Designer', 'Problem Solver'];
+        let index = 0;
+        
+        setInterval(() => {
+            index = (index + 1) % titles.length;
+            document.getElementById('title').innerHTML = titles[index];
+        }, 2000);
+    </script>
+</body>
+</html>
